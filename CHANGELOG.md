@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- Windows: commands through the 2.4 GHz receiver no longer fail with "the 2.4 GHz receiver did not
+  answer". The app now opens the receiver's interface 3 even when Windows lists interface 4 first
+  (#9, thanks @SergeyYashnik).
+
 ## [0.5.1] - 2026-11-08
 
 ### Fixed
