@@ -7,6 +7,8 @@ use std::sync::mpsc::Sender;
 use std::sync::Arc;
 
 use crate::i18n::t;
+#[cfg(windows)]
+use crate::mic::{self, MicState};
 
 pub enum TrayCmd {
     Open,
@@ -29,6 +31,13 @@ fn send(tx: &Sender<TrayCmd>, wake: &Wake, cmd: TrayCmd) {
     let _ = tx.send(cmd);
     wake();
 }
+
+/// What the icon shows about the microphone; `None` when the app does not watch it.
+#[cfg(windows)]
+static MIC: std::sync::Mutex<Option<MicState>> = std::sync::Mutex::new(None);
+
+#[cfg(windows)]
+pub use imp::set_mic;
 
 #[cfg(target_os = "linux")]
 mod imp {
@@ -158,6 +167,35 @@ mod imp {
         DispatchMessageW, GetMessageW, PostThreadMessageW, TranslateMessage, MSG, WM_APP, WM_QUIT,
     };
 
+    /// The thread of the current tray icon, 0 without one.
+    static THREAD: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+
+    /// Remember the microphone state and show it, now or when the icon is created.
+    pub fn set_mic(state: Option<MicState>) {
+        if let Ok(mut mic) = MIC.lock() {
+            *mic = state;
+        }
+        let thread = THREAD.load(std::sync::atomic::Ordering::SeqCst);
+        if thread != 0 {
+            // SAFETY: posting to a thread of ours; at worst it has just ended.
+            unsafe { PostThreadMessageW(thread, WM_APP, 0, 0) };
+        }
+    }
+
+    /// The tooltip says the state; a red dot on the icon says it is muted.
+    fn show_mic(tray: &tray_icon::TrayIcon) {
+        let state = MIC.lock().ok().and_then(|m| *m);
+        let tooltip = state.map_or_else(|| "AK820 Pro".into(), |s| format!("AK820 Pro — {}", s.text()));
+        let _ = tray.set_tooltip(Some(tooltip));
+        let (mut rgba, w, h) = icon_rgba();
+        if state == Some(MicState::Muted) {
+            mic::badge(&mut rgba, w, h);
+        }
+        if let Ok(icon) = Icon::from_rgba(rgba, w, h) {
+            let _ = tray.set_icon(Some(icon));
+        }
+    }
+
     #[derive(Default)]
     struct Ids {
         open: Option<MenuId>,
@@ -250,8 +288,11 @@ mod imp {
                 }
             }));
             // SAFETY: plain Win32 calls on this thread.
-            let _ = ready_tx.send(Some(unsafe { GetCurrentThreadId() }));
+            let thread_id = unsafe { GetCurrentThreadId() };
+            let _ = ready_tx.send(Some(thread_id));
             let mut msg: MSG = unsafe { std::mem::zeroed() };
+            THREAD.store(thread_id, std::sync::atomic::Ordering::SeqCst);
+            show_mic(&tray);
             while unsafe { GetMessageW(&mut msg, std::ptr::null_mut(), 0, 0) } > 0 {
                 if msg.message == WM_APP {
                     while let Ok((p, a)) = update_rx.try_recv() {
@@ -259,6 +300,7 @@ mod imp {
                         *ids.lock().unwrap() = new_ids;
                         tray.set_menu(Some(Box::new(menu)));
                     }
+                    show_mic(&tray);
                     continue;
                 }
                 unsafe {
@@ -266,6 +308,13 @@ mod imp {
                     DispatchMessageW(&msg);
                 }
             }
+            // Unless a newer icon has taken over.
+            let _ = THREAD.compare_exchange(
+                thread_id,
+                0,
+                std::sync::atomic::Ordering::SeqCst,
+                std::sync::atomic::Ordering::SeqCst,
+            );
         });
         let thread_id = ready_rx.recv().ok()??;
         Some(Handle { thread_id, updates })

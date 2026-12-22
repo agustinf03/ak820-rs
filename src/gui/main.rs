@@ -5,12 +5,20 @@
 mod about;
 mod autostart;
 mod es;
+#[cfg_attr(not(windows), allow(dead_code))]
+mod hotkey;
 mod i18n;
 mod instance;
 mod layout;
 mod lenovo;
 mod lenovo_card;
 mod macro_page;
+#[cfg_attr(not(windows), allow(dead_code))]
+mod mic;
+#[cfg_attr(not(windows), allow(dead_code))]
+mod mic_key;
+#[cfg_attr(not(windows), allow(dead_code))]
+mod overlay;
 mod settings;
 mod shortcuts;
 mod theme;
@@ -532,6 +540,10 @@ struct App {
     confirm_delete: Option<String>,
 
     shots: Option<Shots>,
+
+    /// F4 as a microphone key (Windows, AK820 Pro).
+    mic_key: Option<mic_key::MicKey>,
+    mic_key_error: Option<hotkey::HotkeyError>,
 }
 
 impl App {
@@ -603,10 +615,13 @@ impl App {
             }),
             settings,
             model: Model::Ak820Pro,
+            mic_key: None,
+            mic_key_error: None,
         };
         app.state = state;
         app.load_drafts();
         app.refresh_profiles();
+        app.listen_for_mic_key();
         if app.settings.close_to_tray || start_in_tray {
             app.set_tray(true);
         }
@@ -642,6 +657,26 @@ impl App {
             }
         } else if !on {
             self.tray = None;
+        }
+    }
+
+    /// Listen for the microphone key while the keyboard is an AK820 Pro, with or without the tray.
+    fn listen_for_mic_key(&mut self) {
+        if self.model != Model::Ak820Pro || self.shots.is_some() {
+            self.mic_key = None;
+            self.mic_key_error = None;
+        } else if self.mic_key.is_none() {
+            match mic_key::start() {
+                Ok(key) => {
+                    self.mic_key = key;
+                    self.mic_key_error = None;
+                }
+                Err(e) => {
+                    self.log.push((mic_key_error_text(&e), true));
+                    self.show_log = true;
+                    self.mic_key_error = Some(e);
+                }
+            }
         }
     }
 
@@ -736,6 +771,7 @@ impl App {
                     if let Status::Wired(m, _) = s {
                         if self.model != m {
                             self.model = m;
+                            self.listen_for_mic_key();
                             if !self.model.has_screen() && self.tab == Tab::Screen {
                                 self.tab = Tab::Lighting;
                             }
@@ -2466,6 +2502,19 @@ fn profile_summary(p: &Profile) -> String {
         return t("empty", "vuoto").into();
     }
     parts.join("  ·  ")
+}
+
+fn mic_key_error_text(e: &hotkey::HotkeyError) -> String {
+    match e {
+        hotkey::HotkeyError::Taken => t(
+            "Another program is using F20: F4 will not mute the microphone",
+            "Un altro programma usa F20: F4 non disattiverà il microfono",
+        )
+        .into(),
+        hotkey::HotkeyError::Other(e) => {
+            format!("{}: {e}", t("Could not listen for F20", "Impossibile ascoltare F20"))
+        }
+    }
 }
 
 fn macro_mode_label(m: MacroMode) -> &'static str {

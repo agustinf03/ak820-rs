@@ -122,6 +122,14 @@ to choose the visible part and scroll to zoom; drop an image or GIF), **System**
 clock, sleep, Fn, debounce, battery), **Profiles** (saved profiles, import/export/resend,
 factory reset) and **Shortcuts** (the keyboard's own Fn combinations, from the AJAZZ manual). The bottom bar shows the connection status and the operation log.
 
+**Microphone key** (Windows, AK820 Pro): with a Lenovo style map sent to the keyboard, **F4**
+mutes and unmutes the microphone (the default capture device and the default communications one).
+A notice says the state read from Windows, and the tray icon gets a red dot while muted, also when
+another program muted it. It needs the app running, in the window or in the tray: turn on **Start
+with the computer** to have it after a restart. The keyboard only sends F20, which the app registers
+as a global hotkey: it installs no keyboard hook, sees no other key and never opens the
+microphone's audio. Exclusive full-screen games hide the notice.
+
 **Saved profiles** hold the whole configuration: lighting or per-key colors, remaps, macros,
 screen image (copied next to the profile) and system settings. **Apply** switches the keyboard
 to a profile in one click, also from the tray menu.

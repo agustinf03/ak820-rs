@@ -71,9 +71,9 @@ Responder en español. El usuario prueba en el teclado real; Claude no tiene acc
 
 ### Fase 2b: micrófono en F4
 `Win+Alt+K` solo funciona si hay una app de llamadas compatible en uso; si no, Windows avisa que no hay aplicaciones compatibles.
-- [ ] Asignar F4 a una tecla libre (F13 a F24), escucharla en la app y silenciar o activar el micrófono predeterminado de Windows.
-- [ ] Mostrar siempre el estado real del micrófono (bandeja y aviso en pantalla), también si lo cambia otro programa.
-- [ ] Si la app no está abierta, F4 no hace nada: avisarlo en la interfaz.
+- [ ] Asignar F4 a una tecla libre (F13 a F24), escucharla en la app y silenciar o activar el micrófono predeterminado de Windows. (Hecho con F20; falta probarlo en Windows y el teclado.)
+- [ ] Mostrar siempre el estado real del micrófono (bandeja y aviso en pantalla), también si lo cambia otro programa. (Hecho; falta probarlo.)
+- [ ] Si la app no está abierta, F4 no hace nada: avisarlo en la interfaz. (Hecho; falta probarlo.)
 
 ### Fase 3: brillo en monitores externos
 - [ ] Las teclas de brillo estándar solo afectan la pantalla de la notebook. Para monitores externos, usar DDC/CI.
