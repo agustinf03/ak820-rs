@@ -1,23 +1,27 @@
-//! English/Italian strings for the GUI.
+//! English/Italian/Spanish strings for the GUI.
 
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicU8, Ordering};
 
 use serde::{Deserialize, Serialize};
+
+use crate::es;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Lang {
     En,
     It,
+    Es,
 }
 
 impl Lang {
-    pub const ALL: [Lang; 2] = [Lang::En, Lang::It];
+    pub const ALL: [Lang; 3] = [Lang::En, Lang::It, Lang::Es];
 
     pub fn name(self) -> &'static str {
         match self {
             Lang::En => "English",
             Lang::It => "Italiano",
+            Lang::Es => "Español",
         }
     }
 
@@ -27,31 +31,31 @@ impl Lang {
             Some(Lang::It)
         } else if s.starts_with("en") {
             Some(Lang::En)
+        } else if s.starts_with("es") {
+            Some(Lang::Es)
         } else {
             None
         }
     }
 }
 
-static ITALIAN: AtomicBool = AtomicBool::new(false);
+/// The current language, as its `Lang` discriminant.
+static CURRENT: AtomicU8 = AtomicU8::new(Lang::En as u8);
 
 pub fn set(lang: Lang) {
-    ITALIAN.store(lang == Lang::It, Ordering::Relaxed);
+    CURRENT.store(lang as u8, Ordering::Relaxed);
 }
 
 pub fn current() -> Lang {
-    if ITALIAN.load(Ordering::Relaxed) {
-        Lang::It
-    } else {
-        Lang::En
-    }
+    Lang::ALL.into_iter().find(|l| *l as u8 == CURRENT.load(Ordering::Relaxed)).unwrap_or(Lang::En)
 }
 
-/// Pick the string for the current language.
+/// Pick the string for the current language; Spanish is looked up by the English text.
 pub fn t<'a>(en: &'a str, it: &'a str) -> &'a str {
     match current() {
         Lang::En => en,
         Lang::It => it,
+        Lang::Es => es::lookup(en).unwrap_or(en),
     }
 }
 
@@ -68,10 +72,12 @@ fn system_lang() -> Lang {
     let env = ["LC_ALL", "LC_MESSAGES", "LANG"].iter().filter_map(|v| std::env::var(v).ok()).find(|v| !v.is_empty());
     #[cfg(windows)]
     let env = env.or_else(windows_locale);
-    match env.as_deref() {
-        Some(l) if l.starts_with("it") => Lang::It,
-        _ => Lang::En,
-    }
+    from_locale(env.as_deref())
+}
+
+/// The language of a locale name such as `es-AR` or `it_IT.UTF-8`; English for the others.
+fn from_locale(locale: Option<&str>) -> Lang {
+    locale.and_then(Lang::parse).unwrap_or(Lang::En)
 }
 
 /// The user's locale name, e.g. `it-IT`.
@@ -96,5 +102,16 @@ mod tests {
         assert_eq!(Lang::parse("it_IT.UTF-8"), Some(Lang::It));
         assert_eq!(Lang::parse("EN"), Some(Lang::En));
         assert_eq!(Lang::parse("de_DE"), None);
+        assert_eq!(Lang::parse("es"), Some(Lang::Es));
+    }
+
+    #[test]
+    fn detects_the_system_language() {
+        for locale in ["es-AR", "es-ES", "es-419", "es_UY.UTF-8"] {
+            assert_eq!(from_locale(Some(locale)), Lang::Es, "{locale}");
+        }
+        assert_eq!(from_locale(Some("it-IT")), Lang::It);
+        assert_eq!(from_locale(Some("et-EE")), Lang::En);
+        assert_eq!(from_locale(None), Lang::En);
     }
 }

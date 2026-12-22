@@ -4,6 +4,7 @@
 
 mod about;
 mod autostart;
+mod es;
 mod i18n;
 mod instance;
 mod layout;
@@ -980,7 +981,7 @@ impl App {
         );
         if self.model.has_fn_layer() {
             ui.horizontal(|ui| {
-                ui.label("Layer:");
+                ui.label(t("Layer:", "Layer:"));
                 if ui.selectable_label(!self.fn_layer, t("Normal", "Normale")).clicked() {
                     self.fn_layer = false;
                 }
@@ -1392,12 +1393,15 @@ impl App {
                         (Lang::En, n) => format!("{w}×{h} · {n} frames · {blocks} blocks · ~{secs} s to send"),
                         (Lang::It, 1) => format!("{w}×{h} · 1 fotogramma · {blocks} blocchi · ~{secs} s di invio"),
                         (Lang::It, n) => format!("{w}×{h} · {n} fotogrammi · {blocks} blocchi · ~{secs} s di invio"),
+                        (Lang::Es, 1) => format!("{w}×{h} · 1 cuadro · {blocks} bloques · ~{secs} s de envío"),
+                        (Lang::Es, n) => format!("{w}×{h} · {n} cuadros · {blocks} bloques · ~{secs} s de envío"),
                     });
                     if n >= screen::MAX_FRAMES {
                         let n = screen::MAX_FRAMES;
                         let text = match i18n::current() {
                             Lang::En => format!("Limited to the first {n} frames"),
                             Lang::It => format!("Limitata ai primi {n} fotogrammi"),
+                            Lang::Es => format!("Se usan solo los primeros {n} cuadros"),
                         };
                         ui.colored_label(WARN, text);
                     }
@@ -1528,7 +1532,7 @@ impl App {
                         )
                         .clicked()
                     {
-                        self.run("Orologio", Op::Clock, None);
+                        self.run(t("Clock", "Orologio"), Op::Clock, None);
                     }
                 });
             });
@@ -2445,7 +2449,9 @@ fn profile_summary(p: &Profile) -> String {
         parts.push(format!("⌨ {remaps} {}", t("remaps", "rimappature")));
     }
     if !p.macros.is_empty() {
-        parts.push(format!("📝 {} macro", p.macros.len()));
+        let n = p.macros.len();
+        let word = if i18n::current() == Lang::Es && n != 1 { "macros" } else { "macro" };
+        parts.push(format!("📝 {n} {word}"));
     }
     if p.screen.is_some() {
         parts.push(format!("🖼 {}", t("screen image", "immagine display")));
@@ -2478,6 +2484,14 @@ fn rename_macro_refs(km: &mut Keymap, old: &str, new: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tables_are_translated_to_spanish() {
+        let texts = TABS.iter().map(|t| t.2).chain(KINDS.iter().map(|k| k.1)).chain(MOUSE.iter().map(|m| m.1));
+        for en in texts {
+            assert!(es::lookup(en).is_some(), "no Spanish translation for {en:?}");
+        }
+    }
 
     #[test]
     fn pasted_paths() {

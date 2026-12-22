@@ -185,3 +185,17 @@ impl App {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tables_are_translated_to_spanish() {
+        let lists = [LIGHTS, SYSTEM, SCREEN, CONNECTION];
+        let f_row = F_ROW.iter().flat_map(|r| [r.1, r.3]);
+        for en in lists.iter().flat_map(|l| l.iter()).map(|sc| sc.en).chain(f_row) {
+            assert!(crate::es::lookup(en).is_some(), "no Spanish translation for {en:?}");
+        }
+    }
+}
