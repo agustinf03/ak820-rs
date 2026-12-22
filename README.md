@@ -127,9 +127,10 @@ to a profile in one click, also from the tray menu.
 
 **System → Application**:
 
-- **Language**: English or Italian. By default it follows the system language
+- **Language**: English, Italian or Spanish. By default it follows the system language
   (`LANG`/`LC_ALL`/`LC_MESSAGES` on Linux, the user locale on Windows);
-  `AK820_GUI_LANG=en|it` forces one for a single run.
+  `AK820_GUI_LANG=en|it|es` forces one for a single run. Spanish (Rioplatense) covers the app's
+  own texts; error details and the step-by-step messages of the log stay in English.
 - **Theme**: same as the system (default), light or dark. `AK820_GUI_THEME=light|dark` forces
   one for a single run.
 - **Start with the computer**: starts the app in the tray at login (XDG autostart on Linux,

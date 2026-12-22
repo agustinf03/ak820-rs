@@ -57,6 +57,8 @@ mod tests {
             Settings { lang: Some(Lang::It), theme: theme::Choice::Dark, close_to_tray: true, ..Settings::default() };
         let text = toml::to_string(&s).unwrap();
         assert_eq!(toml::from_str::<Settings>(&text).unwrap(), s);
+        let spanish: Settings = toml::from_str(r#"lang = "es""#).unwrap();
+        assert_eq!(spanish.lang, Some(Lang::Es));
         // gui.toml written by older versions only had the language
         let old: Settings = toml::from_str(r#"lang = "en""#).unwrap();
         assert_eq!(old.lang, Some(Lang::En));

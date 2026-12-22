@@ -549,6 +549,7 @@ fn describe(step: &Step) -> String {
             let click = match crate::i18n::current() {
                 crate::i18n::Lang::It => format!("clic {}", mouse_label(button)),
                 crate::i18n::Lang::En => format!("{} click", mouse_label(button)),
+                crate::i18n::Lang::Es => format!("clic {}", mouse_label(button)),
             };
             format!("{click}{}", held(*hold_ms))
         }
