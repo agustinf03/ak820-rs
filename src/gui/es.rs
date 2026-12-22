@@ -149,6 +149,24 @@ pub fn lookup(en: &str) -> Option<&'static str> {
         "Switch display / project" => "Cambiar de pantalla / proyectar",
         "Screen snip" => "Recorte de pantalla",
 
+        // Microphone key
+        "Mute microphone (with the app open)" => "Silenciar micrófono (con la app abierta)",
+        "What each key does" => "Qué hace cada tecla",
+        "Microphone on" => "Micrófono activado",
+        "Microphone muted" => "Micrófono silenciado",
+        "Only one microphone is muted" => "Solo un micrófono está silenciado",
+        "No microphone found" => "No se encontró ningún micrófono",
+        "Could not read the microphone" => "No se pudo leer el micrófono",
+        "Could not change the microphone" => "No se pudo cambiar el micrófono",
+        "Another program is using F20: F4 will not mute the microphone" => {
+            "Otro programa está usando F20: F4 no va a silenciar el micrófono"
+        }
+        "Could not listen for F20" => "No se pudo escuchar F20",
+        "The app only mutes the microphone on Windows." => "La app solo silencia el micrófono en Windows.",
+        "For F4 to work after a restart, turn on \"Start with the computer\" in System." => {
+            "Para que F4 ande después de reiniciar, activá \"Arrancar con la compu\" en Sistema."
+        }
+
         // Macros
         "✔ On the keyboard" => "✔ En el teclado",
         "⬆ Not sent yet" => "⬆ Sin enviar",

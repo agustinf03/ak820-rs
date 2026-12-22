@@ -7,7 +7,7 @@
 f1 = "mute"
 f2 = "vol-"
 f3 = "vol+"
-f4 = "win+alt+k"        # silenciar micrófono (Windows 11, durante una llamada)
+f4 = "f20"              # silenciar micrófono (necesita la app abierta; solo Windows)
 f5 = "bright-"          # brillo de la pantalla de la notebook
 f6 = "bright+"
 f7 = "win+p"            # cambiar de pantalla / proyectar

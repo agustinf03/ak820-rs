@@ -151,6 +151,7 @@ dependencies = [
  "toml 0.8.2",
  "tray-icon",
  "wayland-backend",
+ "windows",
  "windows-sys 0.59.0",
  "winresource",
 ]

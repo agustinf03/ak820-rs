@@ -4,7 +4,7 @@ use eframe::egui::{self, Button, Color32, RichText, Ui, Vec2};
 
 use crate::i18n::t;
 use crate::lenovo::{self, Preset};
-use crate::{accent, card, App, OK};
+use crate::{accent, card, mic_key_error_text, App, ERR, OK, WARN};
 
 /// What a target does, in words; anything else is shown as written.
 fn describe(target: &str) -> String {
@@ -13,6 +13,7 @@ fn describe(target: &str) -> String {
         "vol-" => t("Volume −", "Volume −"),
         "vol+" => t("Volume +", "Volume +"),
         "win+alt+k" => t("Mute microphone (only in a call)", "Muta microfono (solo in chiamata)"),
+        "f20" => t("Mute microphone (with the app open)", "Disattiva il microfono (con l'app aperta)"),
         "bright-" => t("Screen brightness −", "Luminosità schermo −"),
         "bright+" => t("Screen brightness +", "Luminosità schermo +"),
         "win+p" => t("Switch display / project", "Cambia schermo / proietta"),
@@ -68,11 +69,17 @@ impl App {
                 .weak()
                 .small(),
             );
-            ui.add_space(6.0);
-            ui.columns(2, |cols| {
-                self.lenovo_list(&mut cols[0], "lenovo-left", &lenovo::F_KEYS[..6], &[]);
-                self.lenovo_list(&mut cols[1], "lenovo-right", &lenovo::F_KEYS[6..], &lenovo::FN_EXTRA);
-            });
+            self.mic_key_notes(ui);
+            // Closed by default, so the drawn keyboard stays in view.
+            egui::CollapsingHeader::new(t("What each key does", "Cosa fa ogni tasto")).id_salt("lenovo-keys").show(
+                ui,
+                |ui| {
+                    ui.columns(2, |cols| {
+                        self.lenovo_list(&mut cols[0], "lenovo-left", &lenovo::F_KEYS[..6], &[]);
+                        self.lenovo_list(&mut cols[1], "lenovo-right", &lenovo::F_KEYS[6..], &lenovo::FN_EXTRA);
+                    });
+                },
+            );
         });
         if let Some(preset) = pick {
             preset.apply(&mut self.keymap);
@@ -80,6 +87,24 @@ impl App {
             self.selected = None;
             self.key_error = None;
         }
+    }
+
+    /// What can keep F4 from muting the microphone.
+    fn mic_key_notes(&self, ui: &mut Ui) {
+        if let Some(e) = &self.mic_key_error {
+            ui.label(RichText::new(mic_key_error_text(e)).color(ERR).small());
+        }
+        let note = if !cfg!(windows) {
+            t("The app only mutes the microphone on Windows.", "L'app disattiva il microfono solo su Windows.")
+        } else if !self.autostart {
+            t(
+                "For F4 to work after a restart, turn on \"Start with the computer\" in System.",
+                "Perché F4 funzioni dopo il riavvio, attiva \"Avvia all'accensione del PC\" in Sistema.",
+            )
+        } else {
+            return;
+        };
+        ui.label(RichText::new(note).color(WARN).small());
     }
 
     /// One row per key: what it does alone and with Fn. `fn_only` keys have no "alone" column.
