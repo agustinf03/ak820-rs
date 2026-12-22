@@ -7,6 +7,8 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- GUI: "Lenovo style keys" in the Keys tab (AK820 Pro): media keys or F1–F12 first, from the maps
+  in `perfiles/`, with a list of what each F key does. It only edits the map; you send it.
 - GUI: Spanish (Rioplatense), picked in System → Application or with `AK820_GUI_LANG=es`, and by
   default when the system is in Spanish (`es-*`).
 - GUI: an About page, last in the sidebar and in the tray menu, with the version, the GitHub

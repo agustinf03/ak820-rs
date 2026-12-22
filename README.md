@@ -115,7 +115,8 @@ ak820-gui
 
 Tabs: **Lighting** (lighting effects and parameters), **Key colors** (paint keys on the drawn
 keyboard, right-click to clear), **Keys** (click a key and choose what it does, normal and Fn
-layer), **Macros** (each macro with the key that plays it, what it does in words and whether
+layer; on the AK820 Pro, **Lenovo style keys** puts media keys or F1–F12 first, using the maps in
+`perfiles/`, and only changes F1–F12 and Fn+PgUp/PgDn until you send it), **Macros** (each macro with the key that plays it, what it does in words and whether
 the keyboard has it; steps edited one per row, with how long each key stays pressed), **Screen** (animated preview; in crop mode drag the image
 to choose the visible part and scroll to zoom; drop an image or GIF), **System** (app settings,
 clock, sleep, Fn, debounce, battery), **Profiles** (saved profiles, import/export/resend,

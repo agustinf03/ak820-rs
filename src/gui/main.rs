@@ -8,6 +8,8 @@ mod es;
 mod i18n;
 mod instance;
 mod layout;
+mod lenovo;
+mod lenovo_card;
 mod macro_page;
 mod settings;
 mod shortcuts;
@@ -979,6 +981,10 @@ impl App {
                 "Le modifiche sono salvate nella tastiera e valgono su ogni computer.",
             ),
         );
+        if self.model == Model::Ak820Pro {
+            self.lenovo_card(ui);
+            ui.add_space(8.0);
+        }
         if self.model.has_fn_layer() {
             ui.horizontal(|ui| {
                 ui.label(t("Layer:", "Layer:"));

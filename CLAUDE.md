@@ -58,11 +58,11 @@ Responder en español. El usuario prueba en el teclado real; Claude no tiene acc
 - [ ] Probar el lanzamiento oficial de ak820-rs: luces, una tecla, una imagen fija, un GIF.
 - [x] Aplicar `perfiles/teclas-multimedia.toml` con ak820-rs v0.5.1: anduvieron todas menos F4 (21/12/2026).
 - [x] Crear el fork: https://github.com/agustinf03/ak820-rs
-- [ ] Habilitar Actions y generar un `.exe` propio.
+- [x] Habilitar Actions y generar un `.exe` propio (22/12/2026).
 
 ### Fase 1: español y teclas Lenovo
-- [ ] Interfaz en español (hoy hay inglés e italiano, en `src/gui/i18n.rs`).
-- [ ] Botón "Teclas estilo Lenovo" que carga el mapa de `perfiles/`.
+- [x] Interfaz en español (`src/gui/es.rs`).
+- [ ] Botón "Teclas estilo Lenovo" que carga el mapa de `perfiles/` (hecho en la pestaña Teclas; falta probarlo en el teclado).
 
 ### Fase 2: Fn Lock
 - [ ] Alternar entre los dos mapas con Fn + Bloq Mayús, vía una tecla F13 a F24.
