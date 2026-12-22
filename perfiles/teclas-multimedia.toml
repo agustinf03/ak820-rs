@@ -12,11 +12,11 @@ f4 = "win+alt+k"        # silenciar micrófono (Windows 11, durante una llamada)
 f5 = "bright-"          # brillo de la pantalla de la notebook
 f6 = "bright+"
 f7 = "win+p"            # cambiar de pantalla / proyectar
-f8 = "play"             # en la Lenovo es modo avión: Windows no tiene atajo para eso
-f9 = "win+shift+s"      # recorte de pantalla (en la Lenovo es la estrella)
-f10 = "ctrl+win+f24"    # activar / desactivar touchpad
-f11 = "win+tab"         # vista de tareas
-f12 = "calc"
+f8 = "calc"             # calculadora
+f9 = "prev"             # canción anterior
+f10 = "play"            # pausa / reanudar
+f11 = "next"            # canción siguiente
+f12 = "win+shift+s"     # recorte de pantalla
 
 [keymap.fn]
 f1 = "f1"
