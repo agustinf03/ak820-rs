@@ -134,6 +134,21 @@ pub fn lookup(en: &str) -> Option<&'static str> {
         "Clear this layer" => "Vaciar esta capa",
         "● changes not sent" => "● cambios sin enviar",
 
+        // Lenovo style keys ("Mute", "Calculator", etc. are under Shortcuts)
+        "Lenovo style keys" => "Teclas estilo Lenovo",
+        "Media keys first" => "Multimedia directo",
+        "F1 to F12 first" => "F1 a F12 directo",
+        "Neither matches the current map" => "Ninguna coincide con el mapa actual",
+        "Choosing one only changes the map here: send it with \"Send keys and macros\"." => {
+            "Elegir una solo cambia el mapa acá: envialo con \"Enviar teclas y macros\"."
+        }
+        "Alone" => "Sola",
+        "With Fn" => "Con Fn",
+        "factory" => "de fábrica",
+        "Mute microphone (only in a call)" => "Silenciar micrófono (solo en llamada)",
+        "Switch display / project" => "Cambiar de pantalla / proyectar",
+        "Screen snip" => "Recorte de pantalla",
+
         // Macros
         "✔ On the keyboard" => "✔ En el teclado",
         "⬆ Not sent yet" => "⬆ Sin enviar",
