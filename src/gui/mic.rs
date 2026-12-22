@@ -141,7 +141,7 @@ pub fn spawn<C: Capture>(
 pub fn badge(rgba: &mut [u8], width: u32, height: u32) {
     let radius = width.min(height) as f32 * 0.28;
     let (cx, cy) = (width as f32 - radius, height as f32 - radius);
-    for (i, pixel) in rgba.chunks_exact_mut(4).enumerate() {
+    for (i, pixel) in rgba.as_chunks_mut::<4>().0.iter_mut().enumerate() {
         let (x, y) = ((i as u32 % width) as f32 + 0.5, (i as u32 / width) as f32 + 0.5);
         let distance = (x - cx).hypot(y - cy);
         if distance <= radius * 0.75 {
