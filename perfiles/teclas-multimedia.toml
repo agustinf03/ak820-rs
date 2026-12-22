@@ -1,0 +1,35 @@
+# Fn Lock ACTIVADO, como en la IdeaPad: las F hacen la función multimedia
+# y con Fn + F1..F12 salen las F normales.
+#
+# Aplicar:  ak820.exe apply teclas-multimedia.toml
+# Validar sin tocar el teclado:  ak820.exe apply --check teclas-multimedia.toml
+
+[keymap.normal]
+f1 = "mute"
+f2 = "vol-"
+f3 = "vol+"
+f4 = "win+alt+k"        # silenciar micrófono (Windows 11, durante una llamada)
+f5 = "bright-"          # brillo de la pantalla de la notebook
+f6 = "bright+"
+f7 = "win+p"            # cambiar de pantalla / proyectar
+f8 = "play"             # en la Lenovo es modo avión: Windows no tiene atajo para eso
+f9 = "win+shift+s"      # recorte de pantalla (en la Lenovo es la estrella)
+f10 = "ctrl+win+f24"    # activar / desactivar touchpad
+f11 = "win+tab"         # vista de tareas
+f12 = "calc"
+
+[keymap.fn]
+f1 = "f1"
+f2 = "f2"
+f3 = "f3"
+f4 = "f4"
+f5 = "f5"
+f6 = "f6"
+f7 = "f7"
+f8 = "f8"
+f9 = "f9"
+f10 = "f10"
+f11 = "f11"
+f12 = "f12"
+pgup = "prev"           # canción anterior, como en la Lenovo (reemplaza Impr Pant de fábrica)
+pgdn = "next"           # canción siguiente (reemplaza Pausa de fábrica)

@@ -1,0 +1,20 @@
+# Fn Lock DESACTIVADO: F1..F12 normales y la función multimedia con Fn.
+#
+# Aplicar:  ak820.exe apply teclas-f1-f12.toml
+# Validar sin tocar el teclado:  ak820.exe apply --check teclas-f1-f12.toml
+
+[keymap.fn]
+f1 = "mute"
+f2 = "vol-"
+f3 = "vol+"
+f4 = "win+alt+k"        # silenciar micrófono (Windows 11, durante una llamada)
+f5 = "bright-"          # brillo de la pantalla de la notebook
+f6 = "bright+"
+f7 = "win+p"            # cambiar de pantalla / proyectar
+f8 = "play"
+f9 = "win+shift+s"      # recorte de pantalla
+f10 = "ctrl+win+f24"    # activar / desactivar touchpad
+f11 = "win+tab"         # vista de tareas
+f12 = "calc"
+pgup = "prev"
+pgdn = "next"
